@@ -4,6 +4,7 @@ import { fmtSoles, fmtDolares, fmtPercent, fmtAnios } from "../../../../lib/form
 import { useSettingsStore } from "../../../../app/stores/settings-store";
 import { ResultadoHero } from "./ResultadoHero";
 import { ResultadoSecundario } from "./ResultadoSecundario";
+import { CompartirButton } from "./CompartirButton";
 
 function fmtMoney(soles: number, moneda: "S/" | "US$", tc: number): string {
   return moneda === "S/" ? fmtSoles(soles) : fmtDolares(soles / tc);
@@ -37,6 +38,7 @@ export function ResultadosPanel() {
         <ResultadoSecundario label="Payback simple" value={fmtAnios(out.paybackAnios)} />
         <ResultadoSecundario label="Multiplicador alquiler" value={out.multiplicadorAlquiler.toFixed(1)} />
       </div>
+      <CompartirButton />
     </aside>
   );
 }
