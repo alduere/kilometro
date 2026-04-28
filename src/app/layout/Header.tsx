@@ -1,4 +1,5 @@
 import { ThemeToggle } from "./ThemeToggle";
+import { CurrencyToggle } from "./CurrencyToggle";
 
 export function Header() {
   return (
@@ -13,6 +14,7 @@ export function Header() {
         </span>
       </div>
       <div className="flex items-center gap-3 text-sm">
+        <CurrencyToggle />
         <ThemeToggle />
       </div>
     </header>
