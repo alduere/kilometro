@@ -1,73 +1,42 @@
-# React + TypeScript + Vite
+# Kilometro
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Caja de herramientas web personal. La sección **Inmobiliario** incluye una **Calculadora de rendimiento** para evaluar rápidamente la compra de departamentos para alquilar (yields, cash-on-cash, cashflow, costos de cierre peruanos, hipoteca, escenarios guardados, comparación lado a lado y compartir vía URL).
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Vite + React 19 + TypeScript
+- Tailwind 4 (paleta Costa)
+- React Router 7
+- Zustand (settings + escenarios) con localStorage
+- lz-string (compartir vía URL)
+- vitest + @testing-library/react + Playwright
 
-## React Compiler
+## Desarrollo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
+pnpm dev          # http://localhost:5173
+pnpm test         # vitest
+pnpm test:e2e     # Playwright
+pnpm typecheck
+pnpm lint
+pnpm build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Estructura
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `src/lib/peru/` — constantes y helpers fiscales (UIT, alcabala, IGV, predial, etc.)
+- `src/lib/finance/` — fórmulas (cuota francés, NOI, yields, cash-on-cash, payback)
+- `src/lib/url-state/` — codec inputs ↔ URL hash
+- `src/lib/format/` — formato de moneda/porcentaje vía `Intl`
+- `src/features/inmobiliario/` — página de la calculadora y placeholders de las otras 3 herramientas
+- `src/app/` — shell, router, stores globales
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Documentación
+
+- Spec de diseño: `docs/superpowers/specs/2026-04-28-kilometro-design.md`
+- Plan de implementación: `docs/superpowers/plans/2026-04-28-kilometro-mvp.md`
+
+## Deploy
+
+Configurado para Cloudflare Pages — push a `main` despliega automáticamente.
