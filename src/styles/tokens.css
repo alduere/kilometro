@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/700.css";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-bg: #fff8ee;
+  --color-surface: #fffefb;
+  --color-text: #20384a;
+  --color-text-soft: #5a7080;
+  --color-border: #f0e3cb;
+
+  --color-primary: #20a4a4;
+  --color-primary-hover: #1a8a8a;
+  --color-accent-warm: #ff8866;
+  --color-accent-warm-hover: #ff6b47;
+  --color-accent-yellow: #ffd97c;
+
+  --color-success: #2d9966;
+  --color-danger: #e85a3c;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #0e1f27;
+  --color-surface: #142a33;
+  --color-text: #e6f1f4;
+  --color-text-soft: #95b0bb;
+  --color-border: #1f3946;
+
+  --color-primary: #2dc7c7;
+  --color-primary-hover: #41dada;
+  --color-accent-warm: #ff9b7d;
+  --color-accent-warm-hover: #ffb09a;
+  --color-accent-yellow: #f5c463;
+
+  --color-success: #4dcb8b;
+  --color-danger: #ff7a5c;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.font-mono, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
