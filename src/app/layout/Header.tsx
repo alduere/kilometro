@@ -1,3 +1,5 @@
+import { ThemeToggle } from "./ThemeToggle";
+
 export function Header() {
   return (
     <header
@@ -11,7 +13,7 @@ export function Header() {
         </span>
       </div>
       <div className="flex items-center gap-3 text-sm">
-        {/* Theme toggle and currency toggle wired in Task 7.x */}
+        <ThemeToggle />
       </div>
     </header>
   );
