@@ -18,7 +18,8 @@ const baseInputs: CalcInputs = {
   comisionPct: 0.03,
   tasacionSoles: 600,
   igvOverride: null,
-  rentaMensualSoles: 1500,
+  rentaMensual: 1500,
+  monedaRenta: "S/",
   vacanciaPct: 0.05,
   mantenimientoSoles: 80,
   predialMensualOverride: null,
@@ -57,7 +58,7 @@ describe("calcular", () => {
   });
 
   it("payback Infinity si cashflow ≤ 0", () => {
-    const out = calcular({ ...baseInputs, rentaMensualSoles: 100 });
+    const out = calcular({ ...baseInputs, rentaMensual: 100 });
     expect(out.paybackAnios).toBe(Infinity);
   });
 });

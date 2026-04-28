@@ -30,6 +30,7 @@ function pickOrDefault(override: number | null, computed: number): number {
 
 export function calcular(inputs: CalcInputs): CalcOutputs {
   const precioSoles = aSoles(inputs.precio, inputs.monedaPrecio, inputs.tipoCambio);
+  const rentaMensualSoles = aSoles(inputs.rentaMensual, inputs.monedaRenta, inputs.tipoCambio);
   const autoavaluoSoles = precioSoles * inputs.autoavaluoPct;
 
   // --- costos cierre ---
@@ -66,16 +67,16 @@ export function calcular(inputs: CalcInputs): CalcOutputs {
   const gastosMensualesTotal =
     inputs.mantenimientoSoles + predial + arbitrios + seguro + inputs.otrosGastosSoles;
 
-  // --- métricas ---
-  const yieldB = yieldBruto(inputs.rentaMensualSoles, precioSoles);
-  const yieldN = yieldNeto(inputs.rentaMensualSoles, inputs.vacanciaPct, gastosMensualesTotal, precioSoles);
-  const cap = capRate(inputs.rentaMensualSoles, inputs.vacanciaPct, gastosMensualesTotal, precioSoles, costosCierreTotal);
-  const coc = cashOnCash(inputs.rentaMensualSoles, inputs.vacanciaPct, gastosMensualesTotal, cuotaMensual, inversionInicial);
-  const cfMensual = cashflowMensual(inputs.rentaMensualSoles, cuotaMensual, gastosMensualesTotal, inputs.vacanciaPct);
+  // --- métricas (renta normalizada a soles) ---
+  const yieldB = yieldBruto(rentaMensualSoles, precioSoles);
+  const yieldN = yieldNeto(rentaMensualSoles, inputs.vacanciaPct, gastosMensualesTotal, precioSoles);
+  const cap = capRate(rentaMensualSoles, inputs.vacanciaPct, gastosMensualesTotal, precioSoles, costosCierreTotal);
+  const coc = cashOnCash(rentaMensualSoles, inputs.vacanciaPct, gastosMensualesTotal, cuotaMensual, inversionInicial);
+  const cfMensual = cashflowMensual(rentaMensualSoles, cuotaMensual, gastosMensualesTotal, inputs.vacanciaPct);
   const cfAnual =
-    noi(inputs.rentaMensualSoles, inputs.vacanciaPct, gastosMensualesTotal) - cuotaMensual * 12;
+    noi(rentaMensualSoles, inputs.vacanciaPct, gastosMensualesTotal) - cuotaMensual * 12;
   const payback = paybackSimple(inversionInicial, cfAnual);
-  const mult = multiplicadorAlquiler(precioSoles, inputs.rentaMensualSoles);
+  const mult = multiplicadorAlquiler(precioSoles, rentaMensualSoles);
 
   return {
     precioSoles,

@@ -20,7 +20,8 @@ export type CalcInputs = {
   tasacionSoles: number;        // 600 default
   igvOverride: number | null;
   // Alquiler
-  rentaMensualSoles: number;
+  rentaMensual: number;
+  monedaRenta: Moneda;
   vacanciaPct: number;
   // Gastos operativos mensuales
   mantenimientoSoles: number;
