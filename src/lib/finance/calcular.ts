@@ -34,12 +34,20 @@ export function calcular(inputs: CalcInputs): CalcOutputs {
   const autoavaluoSoles = precioSoles * inputs.autoavaluoPct;
 
   // --- costos cierre ---
-  const alcabala = pickOrDefault(inputs.alcabalaOverride, calcularAlcabala(autoavaluoSoles));
+  // Primera venta del constructor (nuevo) está inafecta de alcabala —
+  // la transferencia ya está afecta a IGV (cuando aplica) y la
+  // alcabala no se aplica a operaciones gravadas con IGV.
+  const alcabalaCalculada =
+    inputs.tipoInmueble === "nuevo" ? 0 : calcularAlcabala(autoavaluoSoles);
+  const alcabala = pickOrDefault(inputs.alcabalaOverride, alcabalaCalculada);
   const notaria = pickOrDefault(inputs.notariaOverride, estimarNotaria(precioSoles));
   const sunarp = pickOrDefault(inputs.sunarpOverride, calcularSunarp(precioSoles));
   const comisionBase = inputs.comisionInmobiliaria ? precioSoles * inputs.comisionPct : 0;
   const comisionInmobiliaria = comisionBase * (1 + IGV_PCT); // comisión + IGV
-  const igv = pickOrDefault(inputs.igvOverride, calcularIgvCompra(precioSoles, inputs.tipoInmueble));
+  const igv = pickOrDefault(
+    inputs.igvOverride,
+    calcularIgvCompra(precioSoles, inputs.tipoInmueble, inputs.tipoComprador),
+  );
   const itf = precioSoles * ITF_PCT;
   const tasacion = inputs.tasacionSoles;
 

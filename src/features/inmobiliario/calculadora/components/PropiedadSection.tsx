@@ -39,6 +39,15 @@ export function PropiedadSection() {
           ]}
           onChange={(v) => setInput("tipoInmueble", v)}
         />
+        <ToggleGroup
+          label="Comprador"
+          value={inputs.tipoComprador}
+          options={[
+            { value: "natural", label: "P. natural" },
+            { value: "juridica", label: "P. jurídica" },
+          ]}
+          onChange={(v) => setInput("tipoComprador", v)}
+        />
         <PercentInput
           label="Autoavalúo (% del precio)"
           value={inputs.autoavaluoPct}

@@ -53,7 +53,11 @@ export function CostosCierreSection() {
   return (
     <Section title="Costos de cierre" icon="💰" defaultOpen={false}>
       <CostoRow
-        label="Alcabala"
+        label={
+          inputs.tipoInmueble === "nuevo"
+            ? "Alcabala (exonerada — primera venta)"
+            : "Alcabala"
+        }
         computed={c.alcabala}
         overrideKey="alcabalaOverride"
         override={inputs.alcabalaOverride}
@@ -74,7 +78,11 @@ export function CostosCierreSection() {
         onSetOverride={(v) => setInput("sunarpOverride", v)}
       />
       <CostoRow
-        label={inputs.tipoInmueble === "nuevo" ? "IGV (50% del valor × 18%)" : "IGV"}
+        label={(() => {
+          if (inputs.tipoInmueble === "usado") return "IGV (no aplica en usados)";
+          if (inputs.tipoComprador === "natural") return "IGV (inafecto a persona natural)";
+          return "IGV (50% del valor × 18%)";
+        })()}
         computed={c.igv}
         overrideKey="igvOverride"
         override={inputs.igvOverride}

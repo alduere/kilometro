@@ -5,6 +5,7 @@ export const calcInputsDefault: CalcInputs = {
   precio: 80_000,
   monedaPrecio: "US$",
   tipoInmueble: "usado",
+  tipoComprador: "natural",
   autoavaluoPct: 0.7,
   alContado: false,
   inicialPct: 0.20,

@@ -6,6 +6,7 @@ const baseInputs: CalcInputs = {
   precio: 80_000,            // ~ US$ 80k
   monedaPrecio: "US$",
   tipoInmueble: "usado",
+  tipoComprador: "natural",
   autoavaluoPct: 0.7,
   alContado: false,
   inicialPct: 0.20,
@@ -40,9 +41,24 @@ describe("calcular", () => {
     expect(out.costosCierre.igv).toBe(0); // usado
   });
 
-  it("nuevo: incluye IGV en costos de cierre", () => {
-    const out = calcular({ ...baseInputs, tipoInmueble: "nuevo" });
+  it("nuevo + persona natural: NO incluye IGV (inafecto)", () => {
+    const out = calcular({ ...baseInputs, tipoInmueble: "nuevo", tipoComprador: "natural" });
+    expect(out.costosCierre.igv).toBe(0);
+  });
+
+  it("nuevo + persona jurídica: incluye IGV en costos de cierre", () => {
+    const out = calcular({ ...baseInputs, tipoInmueble: "nuevo", tipoComprador: "juridica" });
     expect(out.costosCierre.igv).toBeGreaterThan(0);
+  });
+
+  it("nuevo: alcabala = 0 (primera venta exonerada)", () => {
+    const out = calcular({ ...baseInputs, tipoInmueble: "nuevo" });
+    expect(out.costosCierre.alcabala).toBe(0);
+  });
+
+  it("usado: alcabala se calcula normal cuando supera 10 UIT", () => {
+    const out = calcular({ ...baseInputs, tipoInmueble: "usado", precio: 200_000, monedaPrecio: "S/" });
+    expect(out.costosCierre.alcabala).toBeGreaterThan(0);
   });
 
   it("alContado: cuota 0, credito 0, inversion = precio + cierre", () => {

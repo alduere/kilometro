@@ -5,6 +5,7 @@ export type CalcInputs = {
   precio: number;
   monedaPrecio: Moneda;
   tipoInmueble: "nuevo" | "usado";
+  tipoComprador: "natural" | "juridica";
   autoavaluoPct: number;        // % del precio (default 0.7)
   // Financiamiento
   alContado: boolean;
